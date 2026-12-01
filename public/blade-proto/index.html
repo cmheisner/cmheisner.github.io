@@ -10,15 +10,18 @@
   <link rel="icon" href="data:," />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/index-D0df_hNV.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/three.core-Dp-eO7LC.js">
-  <link rel="modulepreload" crossorigin href="./assets/land-D8bx-PoN.js">
+  <script type="module" crossorigin src="./assets/index-DxF9YLwq.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-COiEfhsA.js">
+  <link rel="modulepreload" crossorigin href="./assets/three.module-M24VMpto.js">
+  <link rel="modulepreload" crossorigin href="./assets/hills-C6r_uufX.js">
+  <link rel="modulepreload" crossorigin href="./assets/land-CTTLM6MG.js">
   <link rel="modulepreload" crossorigin href="./assets/SkeletonUtils-CHxfGqZJ.js">
-  <link rel="modulepreload" crossorigin href="./assets/look-mode-BmZqRXYa.js">
-  <link rel="modulepreload" crossorigin href="./assets/moods-B9AJrLEW.js">
+  <link rel="modulepreload" crossorigin href="./assets/look-mode-BaAA2IDU.js">
+  <link rel="modulepreload" crossorigin href="./assets/moods-DzXhKArR.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-CRzLMJPS.js">
-  <link rel="modulepreload" crossorigin href="./assets/model-body-BNj-6mHV.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-BUlKNyJI.css">
+  <link rel="modulepreload" crossorigin href="./assets/model-body-ChzwVrYw.js">
+  <link rel="modulepreload" crossorigin href="./assets/records-C9vEwWb_.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-BkWX6hiI.css">
 </head>
 <body>
   <canvas id="game"></canvas>
@@ -31,6 +34,7 @@
   <div id="lock"></div>
   <div id="reticle"><i></i><i></i><i></i><i></i></div>
   <div id="quiver" hidden></div>
+  <div id="coat" hidden></div>
   <div id="pace" hidden>Slow walk</div>
   <div id="swing-aim"></div>
   <div id="skill" hidden></div>
@@ -46,17 +50,16 @@
     <div id="menu">
       <p id="prompt">Press any key to begin</p>
       <button id="play" type="button" class="picked">Play</button>
-      <div id="menubuttons"><button id="showcontrols" type="button">Controls</button> <button id="showjournal" type="button">Journal</button> <button id="showplaces" type="button">Places</button> <button id="showfeedback" type="button">Send feedback</button> <button id="badge" type="button" title="The colour of the badge on your arm, and on your company's (it tells you from them). Auto: gold, or, as a friend in co-op, the first colour no one else wears">Badge: Auto</button> <button id="shadows" type="button" title="The fires' shadows. Fast: people's shadows by firelight update a few times a second (about 33 fps in town on the Steam Deck). Smooth: every frame (about 25 fps there)">Shadows: Fast</button> <button id="restartmission" type="button" hidden title="The fortress mission from the start: back at the camp, the bridge up, everyone where they were">Restart mission</button> <button id="newgame" type="button">New game</button> <button id="endit" type="button" hidden>End it</button></div>
+      <div id="menubuttons"><button id="showcontrols" type="button">Controls</button> <button id="showjournal" type="button">Journal</button> <button id="showplaces" type="button">Places</button> <button id="showeditor" type="button" hidden title="The level editor: load a level made in it, or start a new one">Editor</button> <button id="showfeedback" type="button">Send feedback</button> <button id="badge" type="button" title="The colour of the badge on your arm, and on your company's (it tells you from them). Auto: gold, or, as a friend in co-op, the first colour no one else wears">Badge: Auto</button> <button id="shadows" type="button" title="The fires' shadows. Fast: people's shadows by firelight update a few times a second (about 33 fps in town on the Steam Deck). Smooth: every frame (about 25 fps there)">Shadows: Fast</button> <button id="restartmission" type="button" hidden title="The fortress mission from the start: back at the camp, the bridge up, everyone where they were">Restart mission</button> <button id="restartlevel" type="button" hidden title="This level from the start, as it's saved: everyone back where it puts them, the dead up, the chests shut and the doors as they were; you as you are (Ctrl+F9; Shift-click or Ctrl+Shift+F9: from where you stand)">Restart level</button> <button id="newgame" type="button">New game</button> <button id="endit" type="button" hidden title="This place from the start: the dead and everything lying about gone, everyone back where they were, and you someone else, at the start (pressed twice)">End it</button></div>
       <p id="copyright" style="margin:14px 0 0;font-size:11px;opacity:.5;text-align:center">© 2026 cmheisner and Brandon. All rights reserved.</p>
       <p id="version" style="margin:4px 0 0;font-size:11px;opacity:.5;text-align:center"></p>
       <div id="coopmenu"><button id="coophost" type="button">Host co-op</button> <button id="coopjoin" type="button">Join co-op</button></div>
       <div id="coopinvite" hidden><p>Your code: <b id="invitecode"></b><br><span id="invitelink"></span></p><button id="copylink" type="button">Copy link</button> <button id="copycode" type="button">Copy code</button></div>
-      <div id="mindnote" hidden><p></p><button id="mindask" type="button" hidden>Let them talk</button></div>
     </div>
   </div>
   <div id="places" hidden>
     <div class="panel">
-      <h2>Places</h2>
+      <h2 id="placestitle">Places</h2>
       <ul id="placelist"></ul>
       <button id="hideplaces" type="button">Back</button>
     </div>
@@ -82,12 +85,13 @@
           <tr><td>Move / camera</td><td>WASD · mouse</td><td>LS · RS</td></tr>
           <tr><td>Dodge (tap, any way; no stick: back) · roll (double-tap) · sprint (hold)</td><td>Shift (tap · double-tap · hold)</td><td>B</td></tr>
           <tr><td>Light attack · held swing (tap: light, hold: medium, hold longer: heavy)</td><td>LMB (tap · hold)</td><td>RB · RT</td></tr>
-          <tr><td>Parry · guard (the mouse: press to parry, keep holding to guard)</td><td>RMB</td><td>LT · LB</td></tr>
+          <tr><td>Melee weapon or dagger in hand, locked on or not: stab · overhead</td><td>wheel up · wheel down</td><td></td></tr>
+          <tr><td>Parry · guard (the mouse: press to parry; keep holding, with a shield, to guard, or with a melee weapon and no shield, to hold it attack-ready: over the shoulder, drawn back the way you last flicked; click to swing)</td><td>RMB</td><td>LT · LB</td></tr>
           <tr><td>Melee (again: sword ↔ dagger) · bow · staff · throwables · torch ↔ shield (each again puts it away)</td><td>1 · 2 · 3 · 4 · 5</td><td>D-pad right · up · up · down · left</td></tr>
           <tr><td>Put everything away · draw again</td><td>X</td><td>D-pad down (hold, then let go)</td></tr>
           <tr><td>Empty one hand: the left (torch, shield, bow) · the right (blade, staff)</td><td></td><td>D-pad left (hold) · D-pad right (hold)</td></tr>
           <tr><td>Bow: raise · draw (hold) and loose (let go)</td><td>RMB · LMB</td><td>LB / LT · RB / RT</td></tr>
-          <tr><td>Next arrow · next throwable · pick one from the radial</td><td>wheel · wheel · hold Z + move the mouse</td><td>LB + RS · D-pad down · LB + RS</td></tr>
+          <tr><td>Next arrow · next throwable · pick one from the radial</td><td>wheel (not with a melee weapon or the dagger in hand: there it attacks) · wheel · hold Z + move the mouse</td><td>LB + RS · D-pad down · LB + RS</td></tr>
                 <tr><td>Staff: turn the orb to a spell · cast at what you point at · on yourself</td><td>hold Z + mouse · LMB · G</td><td>LB + RS · RT · RB</td></tr>
           <tr><td>Staff: hold the cast for a stronger spell (more magicka) · aim at the floor to hit everyone round it</td><td>hold LMB / G</td><td>hold RT / RB</td></tr>
           <tr><td>Staff, an element: a delayed shot, hung over your head till a foe comes near (up to three)</td><td>LMB + G together</td><td>RT + RB together</td></tr>
@@ -117,7 +121,7 @@
           <tr><td>The menu (pause) · on it: pick · press · back</td><td>Esc · mouse</td><td>View · LS / D-pad · A · B</td></tr>
           <tr><td>Walk (hold) · slow walk (toggle)</td><td>Alt (hold) · Caps Lock</td><td>LS, lightly</td></tr>
           <tr><td>Falling from high up: plunge</td><td>LMB in the air</td><td>RB in the air</td></tr>
-          <tr><td>Combat rules, by themselves: locked on, Mordhau (RB stabs (a blunt weapon brings it down overhead), RT slashes, carrying on round; aim swings with the right stick, or flick the mouse then click, held to come harder, the arrow in the middle showing where; wheel up stabs, down's an overhead; after a jump back, RT is the weapon's special; the mouse aims at a part of them; middle click: tap for the next target, hold to let go). Not locked on, Souls (a combo off one button, charged heavies, a held guard), or Mordhau while LT's held</td><td colspan="2">Lock on</td></tr>
+          <tr><td>Combat rules, by themselves: locked on, Mordhau (RB stabs (a blunt weapon brings it down overhead), RT slashes, carrying on round; aim swings with the right stick, or flick the mouse then click, held to come harder, the arrow in the middle showing where; after a jump back, RT is the weapon's special; the mouse aims at a part of them; middle click: tap for the next target, hold to let go). Not locked on, Souls (a combo off one button, charged heavies, a held guard), or Mordhau while LT's (or the right button's) held, and for a swing off the wheel</td><td colspan="2">Lock on</td></tr>
           <tr><td>LT held, not locked on: the left stick aims the swing as you walk (forward, an overhead; left, from the left; right, from the right; back, a stab), RB or RT; let be, RB stabs at the crosshair</td><td>—</td><td>LT (hold) + LS, RB / RT</td></tr>
           <tr><td>The journal: take it out · finish the writing at once, then put it away (striking puts it away too) · turn the pages</td><td>J · any key · ← → or the wheel</td><td>the menu's Journal · any button, then B · LB RB, D-pad or LS left / right</td></tr>
           <tr><td>In the journal: bookmarks · pick a quest or a passage, go to it or hear it again · search (the mic: hold Y) · write in your notes</td><td>Tab · ↑ ↓, Enter · / · click the notes</td><td>LT RT · D-pad or LS up / down, A · X · A on the notes</td></tr>

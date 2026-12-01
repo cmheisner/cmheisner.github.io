@@ -1,0 +1,1 @@
+export{t as MAP,n as ModelRig,r as addModelSource,i as crowdModel,a as crowdModels,o as hasModel,s as loadModel,c as loadModels,l as modelEntries,u as modelShape,d as pickModel,f as poseModels,p as seededModel,m as wearModel}from"./model-body-ChzwVrYw.js";
