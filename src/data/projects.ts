@@ -81,6 +81,29 @@ export const projects: Project[] = [
     demoUrl: "/blade-proto/",
   },
   {
+    name: "EmuSync",
+    slug: "emusync",
+    featured: true,
+    description:
+      "Keeps emulator saves and savestates in sync between a Steam Deck, Google Drive and an Android phone, with a web dashboard and an emu command for moving games around.",
+    tags: ["Bash", "Python", "rclone", "systemd", "JavaScript"],
+    category: "personal",
+    details:
+      "The Deck is the source of truth, and the sync is built so that nothing is lost. Deletes never propagate, 'newest wins' is never used, and a conflict keeps both copies. Every file it replaces is backed up first, on the Deck, on Drive and on the phone. On the Deck, a systemd watcher starts a three-way sync (Deck, Drive, last-agreed manifest) about 15 seconds after an emulator closes. The phone runs rclone bisync from Termux.\n\nThe dashboard lists every game with Deck, Phone and Drive badges, shows recent syncs and conflicts, and can pull a ROM from Drive onto a device. An encrypted, view-only copy is published to GitHub Pages.",
+  },
+  {
+    name: "Meal Prep",
+    slug: "meal-prep",
+    featured: true,
+    description:
+      "Meal-prep web app for phone and PC: recipes, a live-shared grocery list, a weekly meal plan, per-person food diaries, and calorie and macro targets.",
+    tags: ["JavaScript", "Python", "FastAPI", "SQLite", "PWA"],
+    url: "https://github.com/cmheisner/meal-prep",
+    category: "personal",
+    details:
+      "The front end is a static PWA on GitHub Pages with no build step, and it holds no data. The data sits in SQLite on a home PC behind a small FastAPI server. A cloudflared tunnel makes that server reachable from anywhere. The PC publishes the tunnel's current address to a Gist, and the site looks it up again whenever the old address stops working. Open pages poll for changes every few seconds, so an item checked off the grocery list on one phone disappears from the other. Daily calorie targets use Mifflin-St Jeor and come with macro and per-meal budgets. The database and photos are backed up to Google Drive every night.",
+  },
+  {
     name: "voice-soundboard",
     slug: "voice-soundboard",
     description:

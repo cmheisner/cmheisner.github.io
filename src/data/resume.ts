@@ -105,3 +105,6 @@ export const skills = {
   "Data & APIs": ["SQL", "REST API testing", "Data provisioning & staging"],
   Languages: ["TypeScript", "JavaScript", "Python", "PowerShell", "C#", "Kotlin"],
 };
+
+/** Project slugs (from src/data/projects.ts) listed on the resume page, in order. */
+export const resumeProjects = ["emusync", "blade-proto", "meal-prep"];
