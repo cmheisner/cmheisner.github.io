@@ -77,8 +77,7 @@ export const projects: Project[] = [
     tags: ["TypeScript", "Three.js", "Rapier", "WebRTC"],
     category: "personal",
     details:
-      "Every swing is a blade swept against the bones it meets, so limbs come off where they're cut. Fight waves in the arena, practise in the training hall, sneak past guards in the keep. Keyboard and mouse or a gamepad. For co-op, press Host co-op on the start screen and send your friend the code or link: your browser runs the fight, and theirs connects to it peer-to-peer over WebRTC. (The townsfolk's AI conversation needs a local server, so on this page they stay quiet.)",
-    demoUrl: "/blade-proto/",
+      "Every swing is a blade swept against the bones it meets, so limbs come off where they're cut. Fight waves in the arena, practise in the training hall, sneak past guards in the keep. Keyboard and mouse or a gamepad. For co-op, press Host co-op on the start screen and send your friend the code or link: your browser runs the fight, and theirs connects to it peer-to-peer over WebRTC.",
   },
   {
     name: "EmuSync",
